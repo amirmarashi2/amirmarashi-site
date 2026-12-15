@@ -1,0 +1,956 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'دوره‌ی لینوکس برای زیرساخت | امیرحسین مرعشی‌زاده';
+const description =
+  'دوره‌ی ویدیویی لینوکس برای مدیر شبکه و کارشناس IT: از سرور خام تا سرویس پایدار — سرویس‌ها، سخت‌سازی، Proxmox، Docker و پایش با Zabbix و Grafana.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: 'لینوکس برای زیرساخت: از سرور خام تا سرویس پایدار',
+  description,
+  inLanguage: 'fa-IR',
+  provider: {
+    '@type': 'Person',
+    name: 'امیرحسین مرعشی‌زاده',
+    url: 'https://amirmarashi.ir/',
+  },
+  hasCourseInstance: {
+    '@type': 'CourseInstance',
+    courseMode: 'online',
+    courseWorkload: 'PT8H30M',
+  },
+};
+
+const modules = [
+  {
+    n: '01',
+    title: 'پایه‌های لینوکس برای مدیر شبکه',
+    dur: '~۸۰ دقیقه',
+    lessons: [
+      'نصب و ساختار فایل‌سیستم (Debian / Ubuntu Server)',
+      'کاربران، گروه‌ها و sudo',
+      'systemd: سرویس‌ها، تایمرها و لاگ‌ها',
+      'شبکه در لینوکس: ip، ss، DNS و عیب‌یابی',
+    ],
+  },
+  {
+    n: '02',
+    title: 'سرویس‌های زیرساختی',
+    dur: '~۱۰۰ دقیقه',
+    lessons: [
+      'SSH و مدیریت کلیدها',
+      'DNS با Unbound / BIND',
+      'DHCP و NTP',
+      'وب‌سرور Nginx و ریورس‌پروکسی',
+      'فایل‌شیرینگ Samba / NFS و بکاپ با rsync و Borg',
+    ],
+  },
+  {
+    n: '03',
+    title: 'سخت‌سازی و امنیت',
+    dur: '~۸۰ دقیقه',
+    lessons: [
+      'سخت‌سازی SSH و کاربران',
+      'فایروال با nftables / ufw',
+      'fail2ban و SELinux / AppArmor',
+      'audit با Lynis و چک‌لیست امنیتی',
+    ],
+  },
+  {
+    n: '04',
+    title: 'مجازی‌سازی با Proxmox',
+    dur: '~۹۰ دقیقه',
+    lessons: [
+      'نصب و شبکه (bridge / VLAN)',
+      'ساخت VM و LXC',
+      'استوریج: LVM و ZFS',
+      'اسنپ‌شات، vzdump و Proxmox Backup Server',
+      'مهاجرت زنده و مدیریت منابع',
+    ],
+  },
+  {
+    n: '05',
+    title: 'کانتینر با Docker',
+    dur: '~۸۰ دقیقه',
+    lessons: [
+      'مفاهیم و نصب',
+      'Dockerfile و ساخت ایمیج',
+      'Compose، والیوم و شبکه',
+      'آشنایی با Kubernetes: Pod و Deployment',
+    ],
+  },
+  {
+    n: '06',
+    title: 'پایش و اتوماسیون',
+    dur: '~۶۰ دقیقه',
+    lessons: [
+      'Zabbix: افزودن هاست، آیتم و تریگر',
+      'Grafana و داشبورد',
+      'Ansible مقدماتی برای مدیریت سرورها',
+    ],
+  },
+];
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/"><b>amirmarashi</b><span>.ir</span><i class="cursor"></i></a>
+      <nav class="main" aria-label="ناوبری اصلی">
+        <a href="/#services">خدمات</a>
+        <a href="/course/" aria-current="page">دوره</a>
+        <a href="/#cases">پرونده‌ها</a>
+        <a href="https://blog.amirmarashi.ir">وبلاگ</a>
+        <a href="#preorder">تماس</a>
+      </nav>
+      <div class="top-right mono">
+        <span style="display:flex;align-items:center;gap:8px"><i class="dot"></i> ONLINE</span>
+        <span class="lang"><b>FA</b> / EN</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- course hero -->
+  <section class="c-hero">
+    <div class="wrap c-grid">
+      <div>
+        <div class="kicker mono">COURSE 01 <span class="sep">/</span> LINUX &amp; INFRASTRUCTURE</div>
+        <h1>لینوکس برای زیرساخت</h1>
+        <p class="c-sub">از سرور خام تا سرویس پایدار</p>
+        <p class="lede">
+          دوره‌ی ویدیویی برای مدیر شبکه و کارشناس IT: سرور لینوکس را نصب و سخت‌سازی می‌کنی،
+          سرویس‌های پایه را راه می‌اندازی، با Proxmox مجازی‌سازی می‌کنی، با Docker کانتینر می‌سازی
+          و در آخر با Zabbix و Grafana زیر پایش می‌آوری.
+        </p>
+        <div class="c-badges mono">
+          <span>۶ فصل</span>
+          <span>۲۵ درس</span>
+          <span>~۸ ساعت ویدیو</span>
+          <span>لَب و اسکریپت</span>
+          <span>دسترسی همیشگی</span>
+        </div>
+        <div class="cta-row">
+          <a class="btn-primary" href="#preorder">پیش‌ثبت‌نام با تخفیف <span class="arr">←</span></a>
+          <a class="btn-ghost" href="#syllabus">دیدن سرفصل‌ها</a>
+        </div>
+      </div>
+
+      <div class="term" aria-hidden="true">
+        <div class="term-head mono">
+          <span class="tdots"><i></i><i></i><i></i></span>
+          <span>course — syllabus</span>
+        </div>
+        <div class="term-body mono">
+          <div><span class="tp">amir@netops</span>:~$ tree linux-course/</div>
+          <div class="td">linux-course/</div>
+          <div><span class="tb">├──</span> <span class="tf">01-linux-base/</span></div>
+          <div><span class="tb">├──</span> <span class="tf">02-services/</span></div>
+          <div><span class="tb">├──</span> <span class="tf">03-hardening/</span></div>
+          <div><span class="tb">├──</span> <span class="tf">04-proxmox/</span></div>
+          <div><span class="tb">├──</span> <span class="tf">05-containers/</span></div>
+          <div><span class="tb">├──</span> <span class="tf">06-monitoring/</span></div>
+          <div><span class="tb">└──</span> <span class="tf">final-project/</span></div>
+          <div class="tgap"></div>
+          <div><span class="tp">amir@netops</span>:~$ wc -l linux-course/**/*.md</div>
+          <div class="td">25 lessons · 6 modules · 1 lab · 0 slides-only</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- outcomes -->
+  <section class="block" id="learn">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag mono">[ 01 ] <span class="dim">— OUTCOMES</span></div>
+          <h2>آخر دوره چه چیزی بلدی</h2>
+        </div>
+        <div class="aside mono">$ cat outcomes.txt</div>
+      </div>
+
+      <div class="learn-grid">
+        <div class="learn-item">
+          <span class="ln mono">01</span>
+          <p>سرور لینوکس را از صفر نصب می‌کنی و برای سرویس آماده‌اش می‌کنی.</p>
+        </div>
+        <div class="learn-item">
+          <span class="ln mono">02</span>
+          <p>سرویس‌های پایه را راه می‌اندازی: DNS، DHCP، NTP، Nginx و فایل‌شیرینگ.</p>
+        </div>
+        <div class="learn-item">
+          <span class="ln mono">03</span>
+          <p>سرور را سخت‌سازی می‌کنی و ریسک‌های رایج SSH و فایروال را می‌بندی.</p>
+        </div>
+        <div class="learn-item">
+          <span class="ln mono">04</span>
+          <p>با Proxmox مجازی‌سازی، اسنپ‌شات و بکاپ را درست و قابل اتکا انجام می‌دهی.</p>
+        </div>
+        <div class="learn-item">
+          <span class="ln mono">05</span>
+          <p>سرویس‌ها را با Docker کانتینری می‌کنی و با Compose قابل انتقال نگه می‌داری.</p>
+        </div>
+        <div class="learn-item">
+          <span class="ln mono">06</span>
+          <p>پایش و هشدار را با Zabbix و Grafana راه می‌اندازی تا خرابی را قبل از کاربر ببینی.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- syllabus -->
+  <section class="block" id="syllabus">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag mono">[ 02 ] <span class="dim">— SYLLABUS</span></div>
+          <h2>سرفصل‌ها</h2>
+        </div>
+        <div class="aside mono">$ ls -R modules/</div>
+      </div>
+
+      <div class="mods">
+        {
+          modules.map((m, i) => (
+            <details class="mod" open={i === 0}>
+              <summary class="mod-head">
+                <span class="mn mono">{m.n}</span>
+                <span class="mt">{m.title}</span>
+                <span class="mc">{m.lessons.length} درس · {m.dur}</span>
+                <span class="mx mono">+</span>
+              </summary>
+              <ul class="mod-list">
+                {m.lessons.map((l) => (
+                  <li>{l}</li>
+                ))}
+              </ul>
+            </details>
+          ))
+        }
+        <details class="mod mod-final">
+          <summary class="mod-head">
+            <span class="mn mono">07</span>
+            <span class="mt">پروژه‌ی پایانی</span>
+            <span class="mc">زیرساخت کوچک، واقعی</span>
+            <span class="mx mono">+</span>
+          </summary>
+          <ul class="mod-list">
+            <li>راه‌اندازی یک زیرساخت کوچک روی Proxmox: سرور مجازی، سرویس‌ها، بکاپ، پایش و گزارش نهایی</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- who is it for -->
+  <section class="block" id="who">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag mono">[ 03 ] <span class="dim">— WHO IS IT FOR</span></div>
+          <h2>برای چه کسی است</h2>
+        </div>
+        <div class="aside mono">$ id</div>
+      </div>
+
+      <div class="who-grid">
+        <div class="who-card">
+          <div class="wc-t mono">FOR</div>
+          <ul>
+            <li>مدیر شبکه و کارشناس IT که می‌خواهد سرورها را خودش مدیریت کند</li>
+            <li>کارشناس تازه‌کار که از سیسکو و میکروتیک به سمت زیرساخت می‌آید</li>
+            <li>فریلنسر و دانشجو برای ورود به بازار کار زیرساخت</li>
+          </ul>
+        </div>
+        <div class="who-card">
+          <div class="wc-t mono">PREREQ</div>
+          <ul>
+            <li>آشنایی مقدماتی با شبکه (IP، سابنت، DNS)</li>
+            <li>یک سیستم با ۸ گیگ رم برای لَب (یا سرور مجازی)</li>
+            <li>خط فرمان را ترس نداشتن کافی است — از صفر شروع می‌کنیم</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- instructor -->
+  <section class="block">
+    <div class="wrap">
+      <div class="inst">
+        <div class="inst-tag mono">[ 04 ] — INSTRUCTOR</div>
+        <p>
+          <b>امیرحسین مرعشی‌زاده</b> — مهندس شبکه و زیرساخت؛ طراحی و پیاده‌سازی شبکه، سرور،
+          مجازی‌سازی و اتوماسیون. ابزار audit کانفیگ که در همین دوره استفاده می‌شود را خودم
+          نوشته‌ام و روی گیت‌هاب عمومی است. این دوره همان چیزی است که در پروژه‌های واقعی
+          استفاده می‌کنم، نه تئوری.
+        </p>
+        <div class="inst-links">
+          <a href="https://github.com/amirmarashi2" rel="noopener" target="_blank">GitHub</a>
+          <a href="https://www.linkedin.com/in/amirhosseinmarashi/" rel="noopener" target="_blank">LinkedIn</a>
+          <a href="https://blog.amirmarashi.ir">وبلاگ</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- preorder -->
+  <section class="block" id="preorder">
+    <div class="wrap">
+      <div class="preorder">
+        <div class="po-info">
+          <div class="po-tag mono">[ PRE-ORDER ] — پیش‌فروش</div>
+          <h3>لینوکس برای زیرساخت</h3>
+          <p class="po-desc">
+            ثبت پیش‌ثبت‌نام رایگان است. بعد از ثبت، برای هماهنگی پرداخت و دسترسی پیام می‌دهم.
+            پرداخت آنلاین هنوز فعال نشده است.
+          </p>
+          <ul class="po-list">
+            <li>۶ فصل و ۲۵ درس ویدیویی + پروژه‌ی پایانی</li>
+            <li>فایل‌های لَب، کانفیگ‌ها و اسکریپت‌ها</li>
+            <li>پرسش و پاسخ مستقیم با من</li>
+            <li>به‌روزرسانی‌های بعدی دوره رایگان</li>
+            <li>دسترسی همیشگی به ویدیوها</li>
+          </ul>
+          <div class="po-price">
+            <span class="po-was mono">۳٬۹۰۰٬۰۰۰</span>
+            <span class="po-now">۲٬۴۰۰٬۰۰۰ <small>تومان</small></span>
+            <span class="po-note">قیمت پیش‌فروش</span>
+          </div>
+        </div>
+
+        <form class="po-form" id="preorder-form" novalidate>
+          <div class="pf-title mono">./preorder --register</div>
+          <label>
+            <span>نام و نام خانوادگی *</span>
+            <input type="text" name="name" autocomplete="name" required placeholder="مثلاً امیر رضایی" />
+          </label>
+          <label>
+            <span>شماره تماس یا آیدی تلگرام *</span>
+            <input type="text" name="contact" required placeholder="0912... یا @username" />
+          </label>
+          <label>
+            <span>سطح فعلی</span>
+            <select name="level">
+              <option>تازه شروع می‌کنم</option>
+              <option selected>مقدماتی</option>
+              <option>متوسط</option>
+              <option>پیشرفته</option>
+            </select>
+          </label>
+          <label>
+            <span>ایمیل (اختیاری)</span>
+            <input type="email" name="email" autocomplete="email" placeholder="you@example.com" />
+          </label>
+          <button type="submit" class="btn-primary pf-submit">ثبت پیش‌ثبت‌نام <span class="arr">←</span></button>
+          <p class="pf-hint">
+            با ثبت، پیام آماده در واتساپ باز می‌شود؛ اگر واتساپ نداری:
+            <a id="pf-mail" href="mailto:amirmarashi2013@gmail.com?subject=%D9%BE%DB%8C%D8%B4%E2%80%8C%D8%AB%D8%A8%D8%AA%E2%80%8C%D9%86%D8%A7%D9%85%20%D8%AF%D9%88%D8%B1%D9%87">ایمیل</a>
+            یا
+            <a href="https://t.me/amirmarashi" rel="noopener" target="_blank">تلگرام</a>.
+          </p>
+          <div class="pf-error" id="pf-error" hidden>لطفاً نام و راه ارتباطی را پر کن.</div>
+          <div class="pf-ok" id="pf-ok" hidden>
+            پیام آماده شد. اگر پنجره‌ی واتساپ باز نشد، از لینک‌های بالا استفاده کن.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="block" id="faq">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag mono">[ 05 ] <span class="dim">— FAQ</span></div>
+          <h2>سؤال‌های پرتکرار</h2>
+        </div>
+        <div class="aside mono">$ man course</div>
+      </div>
+
+      <div class="mods faq">
+        <details class="mod" open>
+          <summary class="mod-head">
+            <span class="mt">پیش‌نیاز دوره چیست؟</span>
+            <span class="mx mono">+</span>
+          </summary>
+          <ul class="mod-list">
+            <li>آشنایی مقدماتی با شبکه کافی است؛ مفاهیم لینوکس از صفر توضیح داده می‌شود.</li>
+          </ul>
+        </details>
+        <details class="mod">
+          <summary class="mod-head">
+            <span class="mt">ویدیوها کجا قرار می‌گیرند و چقدر دسترسی دارم؟</span>
+            <span class="mx mono">+</span>
+          </summary>
+          <ul class="mod-list">
+            <li>ویدیوها روی بستر امن منتشر می‌شوند و دسترسی‌ات همیشگی است؛ جزئیات بعد از پیش‌ثبت‌نام اعلام می‌شود.</li>
+          </ul>
+        </details>
+        <details class="mod">
+          <summary class="mod-head">
+            <span class="mt">برای لَب به چه سیستمی نیاز دارم؟</span>
+            <span class="mx mono">+</span>
+          </summary>
+          <ul class="mod-list">
+            <li>یک سیستم با حداقل ۸ گیگ رم (VMware/VirtualBox) یا یک سرور مجازی ارزان. همه‌ی مراحل روی همان قابل انجام است.</li>
+          </ul>
+        </details>
+        <details class="mod">
+          <summary class="mod-head">
+            <span class="mt">پرداخت چطور انجام می‌شود؟</span>
+            <span class="mx mono">+</span>
+          </summary>
+          <ul class="mod-list">
+            <li>پرداخت آنلاین هنوز فعال نشده؛ بعد از پیش‌ثبت‌نام برای هماهنگی پرداخت پیام می‌دهم.</li>
+          </ul>
+        </details>
+        <details class="mod">
+          <summary class="mod-head">
+            <span class="mt">دوره به‌روز می‌شود؟</span>
+            <span class="mx mono">+</span>
+          </summary>
+          <ul class="mod-list">
+            <li>بله. درس‌های جدید و به‌روزرسانی‌ها برای خریداران قبلی رایگان است.</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="prompt-line">
+        <span class="u">amir@netops</span><span>:~$</span> <span class="cmd">cat /course/README.md</span> <i class="cursor"></i>
+      </div>
+      <div class="foot-links">
+        <a href="https://www.linkedin.com/in/amirhosseinmarashi/" rel="noopener" target="_blank">لینکدین</a>
+        <a href="https://github.com/amirmarashi2" rel="noopener" target="_blank">گیت‌هاب</a>
+        <a href="https://blog.amirmarashi.ir">وبلاگ</a>
+        <a href="https://t.me/amirmarashi" rel="noopener" target="_blank">تلگرام</a>
+        <a href="mailto:amirmarashi2013@gmail.com">ایمیل</a>
+        <span class="copy">© 2026 AMIRMARASHI.IR</span>
+      </div>
+    </div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var form = document.getElementById('preorder-form');
+      if (!form) return;
+      var err = document.getElementById('pf-error');
+      var ok = document.getElementById('pf-ok');
+      var mail = document.getElementById('pf-mail');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = form.elements.name.value.trim();
+        var contact = form.elements.contact.value.trim();
+        var level = form.elements.level.value;
+        var email = form.elements.email.value.trim();
+        if (!name || !contact) {
+          err.hidden = false;
+          ok.hidden = true;
+          return;
+        }
+        err.hidden = true;
+        var msg =
+          'سلام امیرحسین، برای دوره‌ی «لینوکس برای زیرساخت» پیش‌ثبت‌نام می‌کنم.\n' +
+          'نام: ' + name + '\n' +
+          'راه ارتباطی: ' + contact + '\n' +
+          'سطح: ' + level +
+          (email ? '\nایمیل: ' + email : '');
+        if (mail) {
+          mail.href =
+            'mailto:amirmarashi2013@gmail.com?subject=' +
+            encodeURIComponent('پیش‌ثبت‌نام دوره لینوکس برای زیرساخت') +
+            '&body=' + encodeURIComponent(msg);
+        }
+        ok.hidden = false;
+        window.open('https://wa.me/989307868818?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+      });
+    })();
+  </script>
+</Base>
+
+<style>
+  /* ---------- course hero ---------- */
+  .c-hero {
+    padding: 64px 0 0;
+  }
+  .c-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 40px;
+    align-items: center;
+  }
+  .c-hero h1 {
+    font-size: 58px;
+    margin-bottom: 4px;
+  }
+  .c-sub {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 18px;
+  }
+  .c-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 26px;
+    font-size: 11.5px;
+  }
+  .c-badges span {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 3px 12px;
+    color: var(--muted);
+    background: rgba(52, 211, 153, 0.04);
+  }
+
+  /* terminal panel */
+  .term {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: #07140d;
+    direction: ltr;
+    text-align: left;
+  }
+  .term-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 38px;
+    padding: 0 14px;
+    background: #0b1d14;
+    border-bottom: 1px solid var(--line);
+    font-size: 11.5px;
+    color: var(--dim);
+  }
+  .tdots {
+    display: inline-flex;
+    gap: 6px;
+  }
+  .tdots i {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #1f3d2e;
+    display: inline-block;
+  }
+  .tdots i:nth-child(1) {
+    background: #34d399;
+  }
+  .term-body {
+    padding: 16px 18px 18px;
+    font-size: 13px;
+    line-height: 1.95;
+    color: var(--muted);
+    white-space: pre;
+    overflow-x: auto;
+  }
+  .tp {
+    color: var(--accent);
+  }
+  .td {
+    color: var(--dim);
+  }
+  .tb {
+    color: var(--dim);
+  }
+  .tf {
+    color: var(--text);
+  }
+  .tgap {
+    height: 10px;
+  }
+
+  /* ---------- outcomes ---------- */
+  .learn-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .learn-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px 20px;
+    background: rgba(7, 20, 13, 0.6);
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+  }
+  .ln {
+    font-size: 12px;
+    color: var(--accent);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+    margin-top: 4px;
+  }
+  .learn-item p {
+    color: var(--text);
+    font-size: 15.5px;
+    line-height: 1.9;
+  }
+
+  /* ---------- modules ---------- */
+  .mods {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+    background: rgba(7, 20, 13, 0.6);
+  }
+  .mod {
+    border-bottom: 1px solid var(--line);
+  }
+  .mod:last-child {
+    border-bottom: none;
+  }
+  .mod-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 68px;
+    padding: 10px 24px;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .mod-head::-webkit-details-marker {
+    display: none;
+  }
+  .mod-head:hover {
+    background: rgba(52, 211, 153, 0.05);
+  }
+  .mn {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--accent);
+    border: 1px solid var(--line-strong);
+    border-radius: 6px;
+    padding: 3px 9px;
+    flex-shrink: 0;
+  }
+  .mt {
+    font-size: 17.5px;
+    font-weight: 700;
+    flex: 1;
+  }
+  .mc {
+    font-size: 12px;
+    color: var(--dim);
+    white-space: nowrap;
+  }
+  .mx {
+    color: var(--accent);
+    font-size: 18px;
+    font-weight: 600;
+    transition: transform 0.15s ease;
+    flex-shrink: 0;
+  }
+  .mod[open] .mx {
+    transform: rotate(45deg);
+  }
+  .mod-list {
+    list-style: none;
+    padding: 0 70px 18px 24px;
+  }
+  .mod-list li {
+    position: relative;
+    color: var(--muted);
+    font-size: 15px;
+    padding: 5px 18px 5px 0;
+  }
+  .mod-list li::before {
+    content: '';
+    position: absolute;
+    right: 0;
+    top: 16px;
+    width: 7px;
+    height: 7px;
+    border: 1px solid var(--accent);
+    border-radius: 2px;
+    opacity: 0.8;
+  }
+  .faq .mod-head {
+    min-height: 56px;
+  }
+  .faq .mod-list {
+    padding-right: 24px;
+  }
+
+  /* ---------- who ---------- */
+  .who-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .who-card {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px 24px;
+    background: rgba(7, 20, 13, 0.6);
+  }
+  .wc-t {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .who-card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .who-card li {
+    position: relative;
+    padding-right: 18px;
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+  .who-card li::before {
+    content: '›';
+    position: absolute;
+    right: 0;
+    color: var(--accent);
+    font-family: var(--mono);
+  }
+
+  /* ---------- instructor ---------- */
+  .inst {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px 28px;
+    background: rgba(7, 20, 13, 0.6);
+  }
+  .inst-tag {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .inst p {
+    color: var(--muted);
+    font-size: 15.5px;
+    line-height: 2;
+  }
+  .inst p b {
+    color: var(--text);
+  }
+  .inst-links {
+    display: flex;
+    gap: 20px;
+    margin-top: 14px;
+    font-size: 13.5px;
+  }
+  .inst-links a {
+    color: var(--accent);
+  }
+  .inst-links a:hover {
+    color: var(--accent-2);
+  }
+
+  /* ---------- preorder ---------- */
+  .preorder {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 22px;
+    align-items: stretch;
+  }
+  .po-info,
+  .po-form {
+    border: 1px solid var(--line-strong);
+    border-radius: 16px;
+    padding: 28px 28px 26px;
+    background: rgba(7, 20, 13, 0.7);
+  }
+  .po-info {
+    background:
+      radial-gradient(420px 200px at 90% 0%, rgba(52, 211, 153, 0.14), transparent 70%),
+      rgba(7, 20, 13, 0.7);
+  }
+  .po-tag {
+    font-size: 11.5px;
+    letter-spacing: 0.16em;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  .po-info h3 {
+    font-size: 27px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .po-desc {
+    color: var(--muted);
+    font-size: 14.5px;
+    line-height: 1.95;
+    margin-bottom: 14px;
+  }
+  .po-list {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 18px;
+  }
+  .po-list li {
+    position: relative;
+    padding-right: 18px;
+    color: var(--muted);
+    font-size: 14.5px;
+    margin-bottom: 6px;
+  }
+  .po-list li::before {
+    content: '✓';
+    position: absolute;
+    right: 0;
+    color: var(--accent);
+    font-size: 12px;
+  }
+  .po-price {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line-strong);
+  }
+  .po-was {
+    color: var(--dim);
+    text-decoration: line-through;
+    font-size: 15px;
+  }
+  .po-now {
+    color: var(--accent);
+    font-size: 30px;
+    font-weight: 800;
+    line-height: 1;
+  }
+  .po-now small {
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .po-note {
+    font-size: 12px;
+    color: var(--muted);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 1px 10px;
+  }
+
+  .po-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .pf-title {
+    font-size: 11.5px;
+    letter-spacing: 0.14em;
+    color: var(--dim);
+    margin-bottom: 2px;
+  }
+  .po-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .po-form label span {
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .po-form input,
+  .po-form select {
+    font-family: var(--sans);
+    font-size: 14.5px;
+    color: var(--text);
+    background: #05100a;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 10px 12px;
+    outline: none;
+    width: 100%;
+  }
+  .po-form input:focus,
+  .po-form select:focus {
+    border-color: var(--accent);
+  }
+  .po-form input::placeholder {
+    color: var(--dim);
+  }
+  .pf-submit {
+    border: none;
+    cursor: pointer;
+    justify-content: center;
+    margin-top: 4px;
+    font-family: var(--sans);
+  }
+  .pf-hint {
+    font-size: 12px;
+    color: var(--dim);
+    line-height: 1.9;
+  }
+  .pf-hint a {
+    color: var(--accent);
+  }
+  .pf-error {
+    font-size: 12.5px;
+    color: #fca5a5;
+  }
+  .pf-ok {
+    font-size: 12.5px;
+    color: var(--accent);
+  }
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px) {
+    .c-grid,
+    .preorder {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .c-hero h1 {
+      font-size: 46px;
+    }
+    .learn-grid,
+    .who-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (max-width: 720px) {
+    .c-hero {
+      padding-top: 34px;
+    }
+    .c-hero h1 {
+      font-size: 38px;
+    }
+    .c-sub {
+      font-size: 18px;
+    }
+    .term-body {
+      font-size: 11.5px;
+    }
+    .mod-head {
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      padding: 12px 16px;
+    }
+    .mc {
+      width: 100%;
+      order: 3;
+    }
+    .mod-list {
+      padding: 0 42px 16px 16px;
+    }
+    .po-info,
+    .po-form {
+      padding: 22px 20px;
+    }
+    .po-now {
+      font-size: 26px;
+    }
+  }
+</style>

@@ -147,7 +147,8 @@ nav.main a {
   border-bottom: 1px solid transparent;
 }
 
-nav.main a:hover {
+nav.main a:hover,
+nav.main a[aria-current='page'] {
   color: var(--text);
   border-color: var(--accent);
 }
@@ -751,6 +752,69 @@ footer {
   font-size: 11.5px;
   color: var(--dim);
   direction: ltr;
+}
+
+
+/* course teaser */
+.course-teaser {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 26px;
+  border: 1px solid var(--line-strong);
+  border-radius: 16px;
+  padding: 30px 32px;
+  background:
+    radial-gradient(420px 180px at 92% 10%, rgba(52, 211, 153, 0.14), transparent 70%),
+    linear-gradient(180deg, rgba(8, 23, 17, 0.9), rgba(5, 14, 9, 0.9));
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.course-teaser:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+
+.ct-tag {
+  font-size: 11.5px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+  margin-bottom: 10px;
+}
+
+.ct-tag .sep {
+  color: var(--dim);
+}
+
+.course-teaser h2 {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 6px;
+}
+
+.course-teaser p {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.ct-arrow {
+  color: var(--accent);
+  font-size: 13px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 720px) {
+  .course-teaser {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 24px 22px;
+  }
+  .course-teaser h2 {
+    font-size: 22px;
+  }
 }
 
 /* ---------------- responsive ---------------- */
