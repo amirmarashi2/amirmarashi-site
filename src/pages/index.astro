@@ -1,0 +1,314 @@
+---
+import Base from '../layouts/Base.astro';
+
+const title = 'امیرحسین مرعشی‌زاده | مهندس شبکه و زیرساخت IT';
+const description =
+  'طراحی، اجرا، پیکربندی و عیب‌یابی شبکه، سرور، سیسکو، میکروتیک، ویپ و امنیت زیرساخت IT | سید امیرحسین مرعشی زاده';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'سید امیرحسین مرعشی زاده',
+  alternateName: 'Amir Hossein Marashi Zadeh',
+  url: 'https://amirmarashi.ir/',
+  jobTitle: 'Network & Infrastructure Engineer',
+  knowsAbout: [
+    'Network Design',
+    'Cisco',
+    'MikroTik',
+    'Linux',
+    'VoIP',
+    'Network Automation',
+    'Python',
+    'Ansible',
+    'Proxmox',
+    'Docker',
+    'Kubernetes',
+    'Network Security',
+  ],
+  sameAs: [
+    'https://www.linkedin.com/in/amirhosseinmarashi/',
+    'https://github.com/amirmarashi2',
+    'https://blog.amirmarashi.ir/',
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd}>
+  <!-- top bar -->
+  <header class="topbar">
+    <div class="wrap">
+      <a class="brand" href="/"><b>amirmarashi</b><span>.ir</span><i class="cursor"></i></a>
+      <nav class="main" aria-label="ناوبری اصلی">
+        <a href="#services">خدمات</a>
+        <a href="#cases">پرونده‌ها</a>
+        <a href="https://blog.amirmarashi.ir">وبلاگ</a>
+        <a href="#contact">تماس</a>
+      </nav>
+      <div class="top-right mono">
+        <span style="display:flex;align-items:center;gap:8px"><i class="dot"></i> ONLINE</span>
+        <span class="hide-sm">TEHRAN / IR</span>
+        <span class="lang"><b>FA</b> / EN</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="kicker mono">NETWORK &amp; INFRASTRUCTURE <span class="sep">/</span> AUTOMATION</div>
+        <h1>زیرساختی که<br /><span class="hl">خودش</span> را<br /><span class="outline">نگه می‌دارد.</span></h1>
+        <p class="lede">
+          طراحی، اتوماسیون و امنیت شبکه برای سازمان‌هایی که
+          <b>خرابی و کار دستی</b> برایشان گران است.
+          من شبکه را طوری می‌سازم که کمتر به من نیاز داشته باشد.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#contact">شبکه‌ام را بررسی کن <span class="arr">←</span></a>
+          <a class="btn-ghost" href="https://github.com/amirmarashi2/network-audit-kit" rel="noopener">
+            <span class="mono">./audit</span> نمونه گزارش
+          </a>
+        </div>
+        <div class="microcopy">[ <b>پاسخ مستقیم از خودم</b> — بدون تیم فروش ]</div>
+      </div>
+
+      <div class="topo">
+        <div class="topo-head mono">
+          <span><b>FIG. 01</b> — TOPOLOGY</span>
+          <span>REV 2026.12</span>
+        </div>
+        <svg viewBox="0 0 620 470" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نقشه‌ی توپولوژی شبکه">
+          <defs>
+            <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#34d399" stop-opacity="0.28"></stop>
+              <stop offset="100%" stop-color="#34d399" stop-opacity="0"></stop>
+            </radialGradient>
+          </defs>
+
+          <!-- links -->
+          <g stroke="#34d399" stroke-opacity="0.35" stroke-width="1.4">
+            <path d="M310 108 V 178" stroke-dasharray="4 5"></path>
+            <path d="M310 178 V 250" stroke-dasharray="4 5"></path>
+            <path d="M232 222 H 120 V 262" stroke-dasharray="4 5"></path>
+            <path d="M388 222 H 500 V 262" stroke-dasharray="4 5"></path>
+            <path d="M310 300 V 336" stroke-dasharray="4 5"></path>
+            <path d="M236 384 H 120 V 420" stroke-dasharray="4 5"></path>
+            <path d="M384 384 H 500 V 420" stroke-dasharray="4 5"></path>
+          </g>
+
+          <!-- packets -->
+          <g fill="#34d399">
+            <circle r="3.2"><animateMotion dur="3.2s" repeatCount="indefinite" path="M310 108 V 178"></animateMotion></circle>
+            <circle r="3.2"><animateMotion dur="2.4s" repeatCount="indefinite" path="M310 300 V 336"></animateMotion></circle>
+            <circle r="3.2"><animateMotion dur="3.8s" repeatCount="indefinite" path="M232 222 H 120 V 262"></animateMotion></circle>
+            <circle r="3.2"><animateMotion dur="4.1s" repeatCount="indefinite" path="M388 222 H 500 V 262"></animateMotion></circle>
+            <circle r="3.2" fill="#6ee7b7"><animateMotion dur="2.8s" repeatCount="indefinite" path="M236 384 H 120 V 420"></animateMotion></circle>
+          </g>
+
+          <!-- cloud node -->
+          <g>
+            <rect x="228" y="70" width="164" height="40" rx="8" fill="#081711" stroke="rgba(52,211,153,.28)"></rect>
+            <text x="310" y="95" text-anchor="middle" fill="#7fa795" font-family="JetBrains Mono, monospace" font-size="11.5" letter-spacing="1.5">CLOUD / INTERNET</text>
+          </g>
+
+          <!-- edge node -->
+          <g>
+            <rect x="222" y="178" width="176" height="44" rx="8" fill="#081711" stroke="rgba(52,211,153,.28)"></rect>
+            <text x="310" y="197" text-anchor="middle" fill="#ecfdf5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">EDGE-R1</text>
+            <text x="310" y="213" text-anchor="middle" fill="#4c6b5d" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">CISCO · BGP · NAT</text>
+          </g>
+
+          <!-- core node -->
+          <circle cx="310" cy="275" r="92" fill="url(#glow)"></circle>
+          <g>
+            <rect x="232" y="250" width="156" height="50" rx="10" fill="#0a1f16" stroke="#34d399" stroke-width="1.6"></rect>
+            <text x="310" y="272" text-anchor="middle" fill="#34d399" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" letter-spacing="1">AMIR / NETOPS</text>
+            <text x="310" y="289" text-anchor="middle" fill="#7fa795" font-family="JetBrains Mono, monospace" font-size="9" letter-spacing="1">PYTHON · ANSIBLE · LINUX</text>
+          </g>
+
+          <!-- left node -->
+          <g>
+            <rect x="34" y="262" width="172" height="44" rx="8" fill="#081711" stroke="rgba(52,211,153,.28)"></rect>
+            <text x="120" y="281" text-anchor="middle" fill="#ecfdf5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">CORE-SW1</text>
+            <text x="120" y="297" text-anchor="middle" fill="#4c6b5d" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">VLAN 10 · 20 · 30</text>
+          </g>
+
+          <!-- right node -->
+          <g>
+            <rect x="414" y="262" width="172" height="44" rx="8" fill="#081711" stroke="rgba(52,211,153,.28)"></rect>
+            <text x="500" y="281" text-anchor="middle" fill="#ecfdf5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">FW / VPN</text>
+            <text x="500" y="297" text-anchor="middle" fill="#4c6b5d" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">FORTIGATE · IPSEC</text>
+          </g>
+
+          <!-- proxmox node -->
+          <g>
+            <rect x="228" y="336" width="164" height="44" rx="8" fill="#081711" stroke="rgba(52,211,153,.28)"></rect>
+            <text x="310" y="355" text-anchor="middle" fill="#ecfdf5" font-family="JetBrains Mono, monospace" font-size="12" font-weight="600">PROXMOX</text>
+            <text x="310" y="371" text-anchor="middle" fill="#4c6b5d" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">VM · CT · PBS</text>
+          </g>
+
+          <!-- access nodes -->
+          <g>
+            <rect x="40" y="420" width="160" height="38" rx="8" fill="#081711" stroke="rgba(52,211,153,.2)"></rect>
+            <text x="120" y="444" text-anchor="middle" fill="#7fa795" font-family="JetBrains Mono, monospace" font-size="10.5">MIKROTIK · VOIP</text>
+          </g>
+          <g>
+            <rect x="420" y="420" width="160" height="38" rx="8" fill="#081711" stroke="rgba(52,211,153,.2)"></rect>
+            <text x="500" y="444" text-anchor="middle" fill="#7fa795" font-family="JetBrains Mono, monospace" font-size="10.5">ZABBIX · GRAFANA</text>
+          </g>
+
+          <!-- annotations -->
+          <text x="324" y="140" fill="#4c6b5d" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">10.10.0.0/16</text>
+          <text x="36" y="238" fill="#4c6b5d" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">OSPF AREA 0</text>
+          <text x="468" y="238" fill="#4c6b5d" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">802.1Q TRUNK</text>
+          <text x="324" y="322" fill="#4c6b5d" font-family="JetBrains Mono, monospace" font-size="9.5" letter-spacing="1">ansible-playbook</text>
+        </svg>
+        <div class="topo-foot mono">
+          <span><b>6</b> NODES <span style="color:#4c6b5d">/</span> <b>0</b> OPEN INCIDENTS</span>
+          <span>SCALE 1:1</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- status strip -->
+    <div class="status-strip">
+      <div class="wrap mono">
+        <span class="item"><i class="dot"></i> ALL SYSTEMS <b>OPERATIONAL</b></span>
+        <span class="item"><span class="dim">UPTIME</span> <b>99.98%</b></span>
+        <span class="item"><span class="dim">LAST BACKUP</span> <b>03:00</b></span>
+        <span class="item"><span class="dim">CONFIG DRIFT</span> <b>0</b></span>
+        <a class="item arrow" href="#services">SCROLL ↓</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- services as routing table -->
+  <section class="block" id="services">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag mono">[ 01 ] <span class="dim">— SERVICES</span></div>
+          <h2>کارهایی که انجام می‌دهم</h2>
+        </div>
+        <div class="aside mono">$ show ip route</div>
+      </div>
+
+      <div class="rt">
+        <div class="rt-row rt-head">
+          <span>CODE</span>
+          <span>DESTINATION</span>
+          <span>VIA</span>
+          <span>OUTCOME</span>
+        </div>
+        <div class="rt-row">
+          <span class="rt-code"><span>S</span></span>
+          <div class="rt-domain">طراحی و پیاده‌سازی شبکه<small>از نقشه‌ی صفر تا تحویل مستند</small></div>
+          <div class="rt-via">Cisco · MikroTik</div>
+          <div class="rt-out"><b>شبکه‌ی پایدار</b> و قابل نگهداری</div>
+        </div>
+        <div class="rt-row">
+          <span class="rt-code"><span>C</span></span>
+          <div class="rt-domain">اتوماسیون شبکه<small>بکاپ، audit، تغییرات گروهی</small></div>
+          <div class="rt-via">Python · Ansible · Netmiko</div>
+          <div class="rt-out">کار دستی <b>حذف می‌شود</b></div>
+        </div>
+        <div class="rt-row">
+          <span class="rt-code"><span>O</span></span>
+          <div class="rt-domain">سرور، مجازی‌سازی و پایش<small>لینوکس، سرور مجازی، مانیتورینگ</small></div>
+          <div class="rt-via">Proxmox · Docker · K8s</div>
+          <div class="rt-out"><b>مقیاس‌پذیر</b> و پایش‌شده</div>
+        </div>
+        <div class="rt-row">
+          <span class="rt-code"><span>B</span></span>
+          <div class="rt-domain">امنیت زیرساخت<small>سخت‌سازی، audit، VPN</small></div>
+          <div class="rt-via">FortiGate · Zero Trust</div>
+          <div class="rt-out"><b>ریسک‌ها بسته می‌شوند</b></div>
+        </div>
+        <div class="rt-row">
+          <span class="rt-code"><span>D</span></span>
+          <div class="rt-domain">تلفن و ویپ سازمانی<small>راه‌اندازی، مهاجرت و عیب‌یابی</small></div>
+          <div class="rt-via">VoIP · SIP · FreePBX</div>
+          <div class="rt-out">تماس‌های <b>پایدار</b> و شفاف</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- case files -->
+  <section class="block" id="cases">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <div class="sec-tag mono">[ 02 ] <span class="dim">— CASE FILES</span></div>
+          <h2>پرونده‌های اخیر</h2>
+        </div>
+        <div class="aside mono">$ tail -f incidents.log</div>
+      </div>
+
+      <div class="log">
+        <div class="log-row log-head">
+          <span>DATE</span><span>ID</span><span>CONTEXT</span><span>STACK</span><span style="text-align:left">RESULT</span>
+        </div>
+        <div class="log-row">
+          <span class="t">2026-11-28</span>
+          <span class="id">CASE-014</span>
+          <span class="what">MSP با ۱۲ مشتری</span>
+          <span class="how">audit + backup automation</span>
+          <span class="res">12/100 → <b>88/100</b></span>
+        </div>
+        <div class="log-row">
+          <span class="t">2026-11-09</span>
+          <span class="id">CASE-013</span>
+          <span class="what">هتل ۱۲۰ اتاقه</span>
+          <span class="how">hotspot + vlan + voip</span>
+          <span class="res">rollout <b>3 days</b></span>
+        </div>
+        <div class="log-row">
+          <span class="t">2026-10-21</span>
+          <span class="id">CASE-012</span>
+          <span class="what">شرکت تولیدی</span>
+          <span class="how">site-to-site vpn + ha</span>
+          <span class="res">downtime <b>0 min</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- closing cta -->
+  <section class="closing" id="contact">
+    <div class="wrap">
+      <div class="closing-box">
+        <div>
+          <div class="k mono">[ READY WHEN YOU ARE ]</div>
+          <h3>شبکه‌ات را از یک audit شروع کنیم؟</h3>
+          <p>کانفیگ‌ها را می‌خوانم، امتیاز می‌دهم و می‌گویم از کجا شروع کنی. رایگان و بدون تعهد.</p>
+        </div>
+        <div class="closing-actions">
+          <a class="btn-primary" href="https://www.linkedin.com/in/amirhosseinmarashi/" rel="noopener" target="_blank">
+            درخواست audit <span class="arr">←</span>
+          </a>
+          <a class="btn-ghost" href="https://github.com/amirmarashi2" rel="noopener" target="_blank">
+            <span class="mono">github/amirmarashi2</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- footer -->
+  <footer>
+    <div class="wrap">
+      <div class="prompt-line">
+        <span class="u">amir@netops</span><span>:~$</span> <span class="cmd">ssh amir@amirmarashi.ir</span> <i class="cursor"></i>
+      </div>
+      <div class="foot-links">
+        <a href="https://www.linkedin.com/in/amirhosseinmarashi/" rel="noopener" target="_blank">لینکدین</a>
+        <a href="https://github.com/amirmarashi2" rel="noopener" target="_blank">گیت‌هاب</a>
+        <a href="https://blog.amirmarashi.ir">وبلاگ</a>
+        <a href="https://blog.amirmarashi.ir/rss.xml">RSS</a>
+        <span class="copy">© 2026 AMIRMARASHI.IR</span>
+      </div>
+    </div>
+  </footer>
+</Base>
