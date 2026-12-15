@@ -47,3 +47,51 @@ public/
 - اعداد و پرونده‌های بخش `#cases` و نوار وضعیت نمونه‌اند؛ با داده‌های واقعی جایگزین شوند.
 - متن‌ها و لینک‌ها در `src/pages/index.astro` است.
 - برای تغییر پالت، متغیرهای `:root` در `src/styles/global.css` را ویرایش کن.
+
+## دیپلوی روی cPanel (روش اصلی)
+
+خروجی `dist/` کاملاً استاتیک است و به Node روی هاست نیازی ندارد.
+
+1. `npm run build` (یا از ریشه‌ی `site/` اسکریپت `python package_for_cpanel.py` را اجرا کن تا زیپ هم ساخته شود).
+2. در cPanel → **File Manager** فایل `deploy/amirmarashi-main.zip` را در `public_html/` آپلود و **Extract** کن.
+3. فایل زیپ را پاک کن. محتوای `public_html/` باید `index.html`، `.htaccess`، `_astro/`، `course/`، `resume/`، `en/` و ... باشد.
+4. اگر سایت قبلی (React) هنوز آن‌جا است، اول از آن بکاپ بگیر و فایل‌های قدیمی (`assets/` قدیمی و ...) را حذف کن.
+
+فایل `.htaccess` این کارها را انجام می‌دهد: ریدایرکت HTTPS، تبدیل `www` به دامنه‌ی اصلی، صفحه‌ی ۴۰۴، کش دارایی‌ها و فشرده‌سازی.
+
+### دیپلوی خودکار (اختیاری) با GitHub Actions
+
+در مخزن → Settings → Secrets and variables → Actions این‌ها را بساز:
+
+| Secret | مقدار نمونه |
+|---|---|
+| `FTP_SERVER` | `ftp.amirmarashi.ir` یا IP هاست |
+| `FTP_USERNAME` | یوزر FTP (در cPanel → FTP Accounts) |
+| `FTP_PASSWORD` | رمز همان یوزر |
+| `FTP_DIR` | `public_html` |
+
+بعد از هر push روی `main`، ورک‌فلو `deploy-cpanel.yml` سایت را بیلد و از طریق FTP آپلود می‌کند.
+
+## دیپلوی روی cPanel (روش اصلی)
+
+خروجی `dist/` کاملاً استاتیک است و به Node روی هاست نیازی ندارد.
+
+1. `npm run build` (یا از ریشه‌ی `site/` اسکریپت `python package_for_cpanel.py` را اجرا کن تا زیپ هم ساخته شود).
+2. در cPanel → **File Manager** فایل `deploy/amirmarashi-main.zip` را در `public_html/` آپلود و **Extract** کن.
+3. فایل زیپ را پاک کن. محتوای `public_html/` باید `index.html`، `.htaccess`، `_astro/`، `course/`، `resume/`، `en/` و ... باشد.
+4. اگر سایت قبلی (React) هنوز آن‌جا است، اول از آن بکاپ بگیر و فایل‌های قدیمی (`assets/` قدیمی و ...) را حذف کن.
+
+فایل `.htaccess` این کارها را انجام می‌دهد: ریدایرکت HTTPS، تبدیل `www` به دامنه‌ی اصلی، صفحه‌ی ۴۰۴، کش دارایی‌ها و فشرده‌سازی.
+
+### دیپلوی خودکار (اختیاری) با GitHub Actions
+
+در مخزن → Settings → Secrets and variables → Actions این‌ها را بساز:
+
+| Secret | مقدار نمونه |
+|---|---|
+| `FTP_SERVER` | `ftp.amirmarashi.ir` یا IP هاست |
+| `FTP_USERNAME` | یوزر FTP (در cPanel → FTP Accounts) |
+| `FTP_PASSWORD` | رمز همان یوزر |
+| `FTP_DIR` | `public_html` |
+
+بعد از هر push روی `main`، ورک‌فلو `deploy-cpanel.yml` سایت را بیلد و از طریق FTP آپلود می‌کند.
